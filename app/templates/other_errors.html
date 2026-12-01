@@ -2,14 +2,7 @@
 
 {% block content %}
     <center>
-        <h1>{{ error.code }} {{ error.name }}</h1>
-        <p>Something went wrong, try reloading the page.</p>
-        {% if error.description %}<p>{{ error.description }}</p>{% endif %}
-
-        {% if original %}
-        <p>
-            <strong>{{ original.__class__.__name__ }}</strong>{% if original|string %}: {{ original }}{% endif %}
-        </p>
-        {% endif %}
+        <h1>Oops, something went wrong</h1>
+        <h4>{{ error.code }} {{ error.name }}</h4>
     </center>
 {% endblock %}

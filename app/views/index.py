@@ -1,6 +1,5 @@
-from flask import Blueprint, render_template, request
+from flask import Blueprint, current_app, render_template, request
 import requests
-import json
 from datetime import datetime
 import time
 
@@ -8,6 +7,10 @@ import time
 index = Blueprint("index", __name__)
 
 CACHE_TTL_SECONDS = 30 * 60
+API_BASE_URL = "https://sholiday.faboul.se/dagar/v2.1/"
+USER_AGENT = "reddays/1.0 (+https://github.com/MazrimT/reddays)"
+# Heroku truncates log lines at 10k bytes, stay below that
+LOG_BODY_CHARS = 5000
 _api_cache: dict[str, tuple[float, list]] = {}
 
 
@@ -17,8 +20,27 @@ def fetch_days(year: str) -> list:
     if cached and time.monotonic() - cached[0] < CACHE_TTL_SECONDS:
         return cached[1]
 
-    base_url = "https://sholiday.faboul.se/dagar/v2.1/"
-    days = json.loads(requests.get(f"{base_url}{year}").text)["dagar"]
+    url = f"{API_BASE_URL}{year}"
+    try:
+        response = requests.get(url, headers={"User-Agent": USER_AGENT}, timeout=10)
+    except requests.RequestException:
+        current_app.logger.exception("Request to %s failed", url)
+        raise
+
+    try:
+        response.raise_for_status()
+        days = response.json()["dagar"]
+    except requests.HTTPError, ValueError, KeyError:
+        current_app.logger.error(
+            "Bad response from %s: status=%s headers=%s body_length=%s body=%r",
+            url,
+            response.status_code,
+            dict(response.headers),
+            len(response.text),
+            response.text[:LOG_BODY_CHARS],
+        )
+        raise
+
     _api_cache[year] = (time.monotonic(), days)
     return days
 

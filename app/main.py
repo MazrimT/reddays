@@ -23,14 +23,7 @@ def other_errors(e):
     if original is not None:
         app.logger.error("Unhandled exception", exc_info=original)
 
-    return (
-        render_template(
-            "other_errors.html",
-            error=e,
-            original=original,
-        ),
-        getattr(e, "code", 500),
-    )
+    return render_template("other_errors.html", error=e), getattr(e, "code", 500)
 
 
 [app.register_error_handler(error, other_errors) for error in [400, 403, 410, 500]]
