@@ -1,4 +1,0 @@
-Flask
-gunicorn
-Bootstrap-Flask
-requests
