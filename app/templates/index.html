@@ -6,9 +6,9 @@
 
 <br>
 <form method="POST" action="">
-    <div class="d-inline-flex align-items-center gap-2">
+    <div class="year-nav">
         <button type="submit" class="btn btn-outline-secondary" name="nav_year" value="{{ default_year | int - 1 }}" aria-label="Föregående år" {% if default_year == years[0] %}disabled{% endif %}>&larr;</button>
-        <select class="form-select form-select-m" name="year" id="view" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"  style="width: auto" onchange="this.form.submit()">
+        <select class="form-select" name="year" id="view" aria-haspopup="true" aria-expanded="false"  style="width: auto" onchange="this.form.submit()">
             {% for year in years %}
             <option value="{{ year }}" {% if year == default_year %} selected {% endif %}{% if year == current_year %}class="current_year"{% endif %}>{{ year }}</option>
             {% endfor %}
@@ -24,7 +24,7 @@
 </form>
 
 <br>
-<table class="table table-striped table-bordered table-hover mx-auto" id="sortTable">
+<table class="data-table" id="sortTable">
     <tr>
         <th> Vecka </th>
         <th> Datum </th>
@@ -46,7 +46,7 @@
 <br>
 
 <h4>Klämdagar</h4>
-<table class="table table-striped table-bordered table-hover mx-auto" id="sortTable">
+<table class="data-table" id="sortTable">
     <tr>
         <th> Vecka </th>
         <th> Datum </th>
