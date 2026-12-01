@@ -6,11 +6,15 @@
 
 <br>
 <form method="POST" action="">
-    <select class="form-select form-select-m" name="year" id="view" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"  style="width: auto" onchange="this.form.submit()">
-        {% for year in years %}
-        <option value="{{ year }}" {% if year == default_year %} selected {% endif %}{% if year == current_year %}class="current_year"{% endif %}>{{ year }}</option>
-        {% endfor %}
-    </select>
+    <div class="d-inline-flex align-items-center gap-2">
+        <button type="submit" class="btn btn-outline-secondary" name="nav_year" value="{{ default_year | int - 1 }}" aria-label="Föregående år" {% if default_year == years[0] %}disabled{% endif %}>&larr;</button>
+        <select class="form-select form-select-m" name="year" id="view" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"  style="width: auto" onchange="this.form.submit()">
+            {% for year in years %}
+            <option value="{{ year }}" {% if year == default_year %} selected {% endif %}{% if year == current_year %}class="current_year"{% endif %}>{{ year }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit" class="btn btn-outline-secondary" name="nav_year" value="{{ default_year | int + 1 }}" aria-label="Nästa år" {% if default_year == years[-1] %}disabled{% endif %}>&rarr;</button>
+    </div>
     <br>
     <input class="form-check-input" name="checkbox" type="checkbox" value="" id="checkbox" onchange="this.form.submit()" {% if not show_weekend %}checked{% endif %}>
     <label class="form-check-label" for="checkbox">

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"  data-bs-theme="light">
+<html lang="en"  data-bs-theme="dark">
     <head>
     {% block head %}
     <!-- Google tag (gtag.js) -->
@@ -29,7 +29,7 @@
         <!--- save the theme before loading page -->
         <script>
             (function() {
-                const savedTheme = localStorage.getItem("theme") || "light";
+                const savedTheme = localStorage.getItem("theme") || "dark";
                 document.documentElement.setAttribute("data-bs-theme", savedTheme);
             })();
         </script>
@@ -43,12 +43,6 @@
 
         {% block scripts %}
         <!-- Optional JavaScript -->
-        <script>
-        $(document).ready(function () {
-            $('#sortTable').DataTable();
-        });
-        </script>
-
         <!-- Script that does the switching of theme -->
         <script>
             document.addEventListener("DOMContentLoaded", function () {
@@ -56,8 +50,8 @@
                 const themeIcon = document.getElementById("theme-icon");
                 const htmlElement = document.documentElement;
 
-                // Load theme from localStorage or default to light
-                let currentTheme = localStorage.getItem("theme") || "light";
+                // Load theme from localStorage or default to dark
+                let currentTheme = localStorage.getItem("theme") || "dark";
                 htmlElement.setAttribute("data-bs-theme", currentTheme);
 
                 // Set the correct icon and button text
